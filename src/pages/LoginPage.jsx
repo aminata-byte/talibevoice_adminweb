@@ -8,7 +8,9 @@ import "./LoginPage.css";
 function LoginPage() {
   const navigate = useNavigate();
   const { login } = useAdminAuth();
-  const [form, setForm] = useState({ email: "", password: "" });
+  const DEMO_EMAIL = "admin@talibevoice.sn";
+  const DEMO_PASSWORD = "password";
+  const [form, setForm] = useState({ email: DEMO_EMAIL, password: DEMO_PASSWORD });
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -159,6 +161,25 @@ function LoginPage() {
               <ShieldCheck size={18} />
               {loading ? "Connexion..." : "Se connecter"}
             </button>
+
+            <div className="login__demo">
+              <p className="login__demo-title">Identifiants de démonstration</p>
+              <p>
+                Email : <strong>{DEMO_EMAIL}</strong>
+              </p>
+              <p>
+                Mot de passe : <strong>{DEMO_PASSWORD}</strong>
+              </p>
+              <button
+                type="button"
+                className="login__demo-btn"
+                onClick={() =>
+                  setForm({ email: DEMO_EMAIL, password: DEMO_PASSWORD })
+                }
+              >
+                Remplir automatiquement
+              </button>
+            </div>
           </div>
 
           <div className="login__form-footer">
