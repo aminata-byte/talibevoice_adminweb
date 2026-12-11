@@ -21,12 +21,16 @@ export function AdminAuthProvider({ children }) {
   }, []);
 
   const login = async (email, password) => {
+    // Le serveur gratuit peut mettre 1 à 2 minutes à se réveiller
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 120000);
     try {
       const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
       const response = await fetch(`${apiUrl}/auth/login`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ email, password }),
+        signal: controller.signal,
       });
 
       const data = await response.json();
@@ -52,8 +56,13 @@ export function AdminAuthProvider({ children }) {
     } catch (err) {
       return {
         success: false,
-        message: "Erreur de connexion. Vérifiez que le serveur est démarré.",
+        message:
+          err.name === "AbortError"
+            ? "Le serveur met trop de temps à répondre. Réessayez dans un instant."
+            : "Erreur de connexion. Vérifiez que le serveur est démarré.",
       };
+    } finally {
+      clearTimeout(timeout);
     }
   };
 

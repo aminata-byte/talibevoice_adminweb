@@ -322,3 +322,13 @@
 .login__demo-btn:hover {
   background: #15803d;
 }
+
+.login__slow {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  padding: 8px 10px;
+}

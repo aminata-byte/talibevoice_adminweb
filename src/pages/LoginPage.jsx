@@ -15,6 +15,7 @@ function LoginPage() {
   const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [slow, setSlow] = useState(false);
   const [stats, setStats] = useState({
     total_talibes: "—",
     total_daaras: "—",
@@ -50,7 +51,11 @@ function LoginPage() {
     }
     setLoading(true);
     setError(null);
+    setSlow(false);
+    const slowTimer = setTimeout(() => setSlow(true), 5000);
     const result = await login(form.email, form.password);
+    clearTimeout(slowTimer);
+    setSlow(false);
     if (result.success) {
       navigate("/dashboard");
     } else {
@@ -152,6 +157,12 @@ function LoginPage() {
             </div>
 
             {error && <p className="login__error">{error}</p>}
+            {slow && (
+              <p className="login__slow">
+                Le serveur se réveille, cela peut prendre 1 à 2 minutes.
+                Merci de patienter…
+              </p>
+            )}
 
             <button
               className="login__btn"
